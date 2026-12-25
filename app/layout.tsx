@@ -13,9 +13,7 @@ export const metadata: Metadata = {
   description: "CV de Nathan FERRE, étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse",
   keywords: ["CV", "Resume", "Infrastructure", "Réseaux", "DevOps", "Kubernetes", "Nathan FERRE"],
   authors: [{ name: "Nathan FERRE" }],
-  icons: {
-    icon: '/favicon.ico',
-  },
+  manifest: "/manifest.json",
   openGraph: {
     title: "Nathan FERRE - CV Stage Systèmes, Réseaux & DevOps",
     description: "CV de Nathan FERRE, étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse",
