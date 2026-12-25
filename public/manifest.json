@@ -1,11 +1,11 @@
 {
   "name": "CV - Nathan FERRE",
   "short_name": "CV",
-  "description": "Interactive CV / Resume",
+  "description": "CV de Nathan FERRE",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#ffffff",
-  "theme_color": "#2563eb",
+  "background_color": "#13494f",
+  "theme_color": "#13494f",
   "icons": [
     {
       "src": "/icon-192.png",
