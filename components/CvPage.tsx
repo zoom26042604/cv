@@ -32,7 +32,7 @@ export default function CvPage({ path }: { path: string }) {
             </Link>
           ))}
         </nav>
-        <Image className="luigi" unoptimized priority src="/luigi.svg" width={513} height={813} alt="" />
+        <Image className="luigi" unoptimized priority src="/luigi.svg" width={390} height={262} alt="" />
         <a href={`${file}.pdf`} target="_blank" rel="noopener noreferrer" className="sheet" title="Ouvrir le PDF">
           <Image unoptimized priority src={`${file}.svg`} width={595} height={842} alt={`CV ${label} de Nathan FERRE, ouvrir le PDF pour lire le texte`} />
         </a>
