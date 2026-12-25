@@ -33,7 +33,7 @@ main {
 
 .intro { position: sticky; top: clamp(2rem, 6vh, 4rem); display: grid; justify-items: start; }
 .home { font: 400 1.25rem/1.2 var(--title); text-underline-offset: 0.25em; }
-h1 { margin: 3.5rem 0 1rem; font: 400 clamp(4rem, 8vw, 8rem)/0.85 var(--title); }
+h1 { margin: 3rem 0 1.2rem; font: 400 clamp(4rem, 6.4vw, 6.6rem)/0.9 var(--title); white-space: nowrap; }
 .button { margin-top: 2rem; padding: 0.85rem 1.5rem 0.95rem; background: var(--ink); color: var(--ivory); font: 400 1.4rem/1.1 var(--title); text-decoration: none; clip-path: polygon(0 4%, 98% 0, 100% 95%, 2% 100%); }
 .button:hover { background: var(--petrol); }
 

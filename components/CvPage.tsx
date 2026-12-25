@@ -14,7 +14,7 @@ export default function CvPage({ path }: { path: string }) {
     <main>
       <FrameHeight />
       <svg className="scenery" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle className="sun" cx="330" cy="640" r="300" />
+        <circle className="sun" cx="1440" cy="270" r="215" />
         <path className="far" d="M0 640L150 520L270 600L430 470L590 620L760 510L930 630L1110 500L1290 610L1450 520L1600 600V900H0Z" />
         <path className="near" d="M0 760L210 690L420 750L660 680L900 755L1150 690L1380 750L1600 700V900H0Z" />
       </svg>
