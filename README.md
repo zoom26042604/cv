@@ -1,106 +1,23 @@
-# CV Interactif
+# CV de Nathan FERRE
 
-[![Next.js](https://img.shields.io/badge/Next.js-16-black?style=flat-square&logo=next.js)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
+Étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse.
 
-Affiche mes deux CV en PDF, stage et alternance.
+| Version | PDF | En ligne |
+|---|---|---|
+| Stage | [Nathan_FERRE_CV_Stage.pdf](Nathan_FERRE_CV_Stage.pdf) | [cv.nathan-ferre.fr](https://cv.nathan-ferre.fr) |
+| Alternance | [Nathan_FERRE_CV_Alternance.pdf](Nathan_FERRE_CV_Alternance.pdf) | [cv.nathan-ferre.fr/alternance](https://cv.nathan-ferre.fr/alternance) |
 
-**[Voir le CV](https://cv.nathan-ferre.fr)**
+## Comment c'est fait
 
----
-
-## Fonctionnalités
-
-- **Deux versions** : stage sur `/`, alternance sur `/alternance`
-- **PDF** : un fichier par version, dans `public/`
-- **Responsive** : adapté à tous les formats d'écran
-- **Intégration** : la page envoie sa hauteur au site qui l'affiche dans une iframe
-
----
-
-## Installation
-
-### Prérequis
-
-- Node.js 18+ ou Bun
-
-### Démarrage
+Un seul fichier, `cv.typ`, écrit avec [Typst](https://typst.app), donne les deux PDF. `scripts/ats_check.sh` vérifie qu'ils restent lisibles par les logiciels de tri de CV : une page, texte extractible, sections standards, aucune image.
 
 ```bash
-# Cloner le dépôt
-git clone https://github.com/zoom26042604/cv.git
-cd cv
-
-# Installer les dépendances
-npm install
-
-# Lancer le serveur de développement
-npm run dev
+make          # compile les deux PDF et les vérifie
+make watch    # recompile à chaque modification
 ```
 
-Le CV sera accessible sur [http://localhost:3000](http://localhost:3000)
+Il faut [mise](https://mise.jdx.dev), qui installe Typst, `poppler-utils` pour la vérification et la police Liberation Sans.
 
----
+## Le site
 
-## Stack technique
-
-| Technologie | Rôle |
-|-------------|------|
-| [Next.js 16](https://nextjs.org/) | Framework React avec App Router |
-| [TypeScript](https://www.typescriptlang.org/) | Typage statique |
-| [Tailwind CSS](https://tailwindcss.com/) | Framework CSS |
-| [Lucide React](https://lucide.dev/) | Icônes |
-
----
-
-## Structure
-
-```
-cv/
-├── app/
-│   ├── alternance/      # Version alternance
-│   ├── globals.css      # Styles
-│   ├── layout.tsx       # Structure commune
-│   └── page.tsx         # Version stage
-├── components/          # Page et hauteur envoyée à l'iframe
-└── public/              # PDF et leur image SVG
-```
-
----
-
-## Mettre à jour
-
-Remplacer les deux PDF dans `public/`, sous le même nom, puis refaire les images :
-
-```bash
-for cv in public/*.pdf; do pdftocairo -svg "$cv" "${cv%.pdf}.svg"; done
-```
-
----
-
-## Scripts
-
-| Commande | Description |
-|----------|-------------|
-| `npm run dev` | Serveur de développement |
-| `npm run build` | Build de production |
-| `npm run start` | Serveur de production |
-| `npm run lint` | Vérification ESLint |
-
----
-
-## Licence
-
-MIT License
-
----
-
-## Auteur
-
-**Nathan FERRE**
-
-- Site : [nathan-ferre.fr](https://nathan-ferre.fr/cv)
-- GitHub : [@zoom26042604](https://github.com/zoom26042604)
-- Email : contact@nathan-ferre.fr
+Le code de cv.nathan-ferre.fr est sur la branche [`site`](https://github.com/zoom26042604/cv/tree/site).
