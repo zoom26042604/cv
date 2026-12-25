@@ -56,15 +56,12 @@
 #block(height: 3.35cm, width: 100%)[
   #set text(fill: ivoire)
   #set par(leading: 0.62em)
-  #text(font: titre, size: 30pt)[Nathan FERRE] \
-  #v(-0.15em)
+  #block(below: 0.62em, text(font: titre, size: 30pt)[Nathan FERRE])
   #if stage [
     #text(font: titre, size: 14pt, fill: lampe)[Stage - Administrateur Systèmes, Réseaux & DevOps] \
-    #v(-0.1em)
     Stage alterné de 3 mois minimum, dès que possible - Rythme : 2 semaines en entreprise / 1 semaine à l'école \
   ] else [
     #text(font: titre, size: 14pt, fill: lampe)[Alternance - Administrateur Systèmes, Cloud & DevOps] \
-    #v(-0.1em)
     À partir de septembre 2027, contrat de 2 ans - Rythme : 2 semaines en entreprise / 1 semaine à l'école \
   ]
   #v(-0.1em)
