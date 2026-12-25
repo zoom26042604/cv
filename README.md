@@ -1,6 +1,6 @@
 ### cv.nathan-ferre.fr
 
-Ce site affiche mes deux CV en PDF : celui pour un [stage](https://cv.nathan-ferre.fr) et celui pour une [alternance](https://cv.nathan-ferre.fr/alternance). Il est fait avec Next.js, TypeScript et Tailwind CSS.
+Ce site affiche mes deux CV en PDF : celui pour un [stage](https://cv.nathan-ferre.fr) et celui pour une [alternance](https://cv.nathan-ferre.fr/alternance). Il est fait avec Next.js et TypeScript.
 
 La source des CV est sur la branche [`master`](https://github.com/zoom26042604/cv).
 
