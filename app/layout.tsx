@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
+const title = localFont({ src: "./fonts/protest-strike.woff2", variable: "--font-title", weight: "400" });
+const text = localFont({ src: "./fonts/familjen-grotesk.woff2", variable: "--font-text", weight: "400 700" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cv.nathan-ferre.fr"),
@@ -27,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" suppressHydrationWarning className="dark">
-      <body className={`${inter.variable} antialiased`}>
+    <html lang="fr" className={`${title.variable} ${text.variable}`}>
+      <body>
         {children}
       </body>
     </html>
