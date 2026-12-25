@@ -9,5 +9,5 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-  return <CvPage target="alternance" />;
+  return <CvPage path="/alternance" />;
 }
