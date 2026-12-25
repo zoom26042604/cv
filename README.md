@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-CV en ligne en deux versions, stage et alternance, chacune avec son PDF.
+Affiche mes deux CV en PDF, stage et alternance.
 
 **[Voir le CV](https://cv.nathan-ferre.fr)**
 
@@ -64,18 +64,19 @@ cv/
 │   ├── globals.css      # Styles
 │   ├── layout.tsx       # Structure commune
 │   └── page.tsx         # Version stage
-├── components/          # En-tête, compétences, projets, barre d'outils
-├── data/
-│   └── cv-data.ts       # Tout le contenu du CV
-└── public/              # Photo et PDF
+├── components/          # Page et hauteur envoyée à l'iframe
+└── public/              # PDF et leur image SVG
 ```
 
 ---
 
 ## Mettre à jour
 
-1. Modifier `data/cv-data.ts` : `targets` contient ce qui change entre stage et alternance, le reste est commun.
-2. Remplacer les deux PDF dans `public/`, sous le même nom.
+Remplacer les deux PDF dans `public/`, sous le même nom, puis refaire les images :
+
+```bash
+for cv in public/*.pdf; do pdftocairo -svg "$cv" "${cv%.pdf}.svg"; done
+```
 
 ---
 
