@@ -42,7 +42,7 @@ nav { position: absolute; left: 1.5rem; top: 2.1rem; display: flex; gap: 0.5rem;
 nav a { height: 3.4rem; padding: 0.75rem 1.4rem 0; background: var(--earth); color: var(--ivory); font: 400 1.35rem/1.1 var(--title); text-decoration: none; clip-path: polygon(5% 0, 96% 3%, 100% 100%, 0 100%); }
 nav a:hover { background: var(--brick); }
 nav a[aria-current] { background: var(--petrol); }
-.luigi { position: absolute; z-index: 1; right: 5%; top: 0.95rem; width: 6.2rem; pointer-events: none; }
+.azrael { position: absolute; z-index: 1; right: 5%; top: 2.35rem; width: 6.2rem; pointer-events: none; }
 .sheet { position: relative; display: block; background: white; }
 
 @media (max-width: 60rem) {
@@ -53,4 +53,4 @@ nav a[aria-current] { background: var(--petrol); }
   nav { left: 0.75rem; }
 }
 
-@media (max-width: 30rem) { .luigi { width: 4.6rem; top: 2rem; right: 2%; } }
+@media (max-width: 30rem) { .azrael { width: 4.6rem; top: 2.75rem; right: 2%; } }
