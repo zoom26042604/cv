@@ -7,6 +7,6 @@ Je suis en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse. Mon CV 
 
 ### Le modifier
 
-Les deux PDF sortent d'un seul fichier, `cv.typ`, écrit avec [Typst](https://typst.app). La commande `make` les recompile et vérifie qu'ils restent lisibles par les logiciels de tri de CV. Il faut avoir [mise](https://mise.jdx.dev), `poppler-utils` et la police Liberation Sans.
+Les deux PDF sortent d'un seul fichier, `cv.typ`, écrit avec [Typst](https://typst.app). La commande `make` les recompile et vérifie qu'ils restent lisibles par les logiciels de tri de CV. Il faut avoir [mise](https://mise.jdx.dev) et `poppler-utils`. Les polices, sous licence OFL, sont dans `fonts`.
 
 Le code du site est sur la branche [`site`](https://github.com/zoom26042604/cv/tree/site).

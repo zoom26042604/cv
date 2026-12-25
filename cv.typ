@@ -2,7 +2,7 @@
 // Une seule source, deux CV : la cible est passée en paramètre.
 //   mise exec -- typst compile --input cible=stage      cv.typ Nathan_FERRE_CV_Stage.pdf
 //   mise exec -- typst compile --input cible=alternance cv.typ Nathan_FERRE_CV_Alternance.pdf
-// Règles : 1 colonne, noir sur blanc, pas d'image/icône/tableau visuel,
+// Règles : 1 colonne, fond blanc, pas d'image/icône/tableau visuel,
 // titres de section standards, texte sélectionnable.
 
 #let cible = sys.inputs.at("cible", default: "alternance")
@@ -16,43 +16,54 @@
   keywords: (if stage { "Stage" } else { "Alternance" }, "Infrastructure", "Réseaux", "Cloud", "DevOps", "Linux", "Windows Server", "Kubernetes", "Administrateur systèmes"),
 )
 
-#set page(paper: "a4", margin: (x: 1.5cm, y: 1.0cm))
-#set text(font: "Liberation Sans", size: 10pt, lang: "fr", fill: black, ligatures: false, hyphenate: false)
-#set par(justify: false, leading: 0.48em, spacing: 0.55em)
+#let encre = rgb("#081a1f")
+#let petrole = rgb("#13494f")
+#let brique = rgb("#a5391a")
+#let ivoire = rgb("#f7ecda")
+#let lampe = rgb("#ffb45a")
+#let titre = "Protest Strike"
+
+#set page(paper: "a4", margin: (x: 1.5cm, top: 0.95cm, bottom: 0.8cm), background: place(top, polygon(
+  fill: petrole,
+  (0cm, 0cm), (21cm, 0cm), (21cm, 4.35cm), (19.2cm, 4.5cm), (17.1cm, 4.3cm), (14.6cm, 4.52cm), (12.3cm, 4.36cm),
+  (9.4cm, 4.55cm), (7.2cm, 4.33cm), (4.6cm, 4.5cm), (2.1cm, 4.34cm), (0cm, 4.52cm),
+)))
+#set text(font: "Familjen Grotesk", size: 10pt, lang: "fr", fill: encre, ligatures: false, hyphenate: false)
+#set par(justify: false, leading: 0.52em, spacing: 0.6em)
 #set list(indent: 0.3em, body-indent: 0.5em, spacing: 0.4em, marker: [-])
 #show link: it => it  // pas de couleur ni de soulignement
 #set smartquote(enabled: false)
 
 // ---------- Helpers ----------
 #let section(title) = {
-  v(0.4em)
-  block(width: 100%, inset: (bottom: 3pt), stroke: (bottom: 0.6pt + black), below: 0.5em,
-    text(size: 11.5pt, weight: "bold", upper(title)))
+  block(above: 1.3em, below: 0.68em, text(font: titre, size: 14pt, fill: brique, title))
 }
 
 // Ligne titre + date alignée à droite, puis sous-titre
 #let entry(title, date, subtitle: none) = {
   grid(
     columns: (1fr, auto),
-    text(weight: "bold", title), text(date),
+    text(weight: "bold", size: 10.5pt, title), text(fill: petrole, weight: "bold", date),
   )
   if subtitle != none {
-    block(above: 0.3em, below: 0.45em, text(style: "italic", subtitle))
+    block(above: 0.3em, below: 0.45em, text(fill: petrole, subtitle))
   }
 }
 
 #let skill(cat, items) = [*#cat :* #items \ ]
 
 // ---------- En-tête ----------
-#align(center)[
-  #text(size: 20pt, weight: "bold")[Nathan FERRE] \
-  #v(-0.2em)
+#block(height: 3.35cm, width: 100%)[
+  #set text(fill: ivoire)
+  #set par(leading: 0.62em)
+  #text(font: titre, size: 30pt)[Nathan FERRE] \
+  #v(-0.15em)
   #if stage [
-    #text(size: 12pt, weight: "bold")[Stage - Administrateur Systèmes, Réseaux & DevOps] \
+    #text(font: titre, size: 14pt, fill: lampe)[Stage - Administrateur Systèmes, Réseaux & DevOps] \
     #v(-0.1em)
     Stage alterné de 3 mois minimum, dès que possible - Rythme : 2 semaines en entreprise / 1 semaine à l'école \
   ] else [
-    #text(size: 12pt, weight: "bold")[Alternance - Administrateur Systèmes, Cloud & DevOps] \
+    #text(font: titre, size: 14pt, fill: lampe)[Alternance - Administrateur Systèmes, Cloud & DevOps] \
     #v(-0.1em)
     À partir de septembre 2027, contrat de 2 ans - Rythme : 2 semaines en entreprise / 1 semaine à l'école \
   ]

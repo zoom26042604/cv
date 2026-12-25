@@ -1,7 +1,7 @@
 SRC   := cv.typ
 STAGE := Nathan_FERRE_CV_Stage.pdf
 ALT   := Nathan_FERRE_CV_Alternance.pdf
-TYPST := mise exec -- typst
+TYPST := TYPST_FONT_PATHS=fonts mise exec -- typst
 
 .PHONY: all pdf check watch preview
 all: pdf check
