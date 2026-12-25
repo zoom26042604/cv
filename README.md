@@ -5,7 +5,7 @@
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-4-38B2AC?style=flat-square&logo=tailwind-css)](https://tailwindcss.com/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE)
 
-CV en ligne interactif avec support d'impression PDF, thème clair/sombre et animations fluides.
+CV en ligne en deux versions, stage et alternance, chacune avec son PDF.
 
 **[Voir le CV](https://cv.nathan-ferre.fr)**
 
@@ -13,11 +13,10 @@ CV en ligne interactif avec support d'impression PDF, thème clair/sombre et ani
 
 ## Fonctionnalités
 
-- **Thème clair/sombre** : Bascule entre les modes ou suit les préférences système
-- **Export PDF** : Styles d'impression optimisés pour l'export en PDF
-- **Responsive** : Adapté à tous les formats d'écran
-- **Animations** : Transitions fluides avec Framer Motion
-- **Personnalisable** : Données centralisées dans un fichier unique
+- **Deux versions** : stage sur `/`, alternance sur `/alternance`
+- **PDF** : un fichier par version, dans `public/`
+- **Responsive** : adapté à tous les formats d'écran
+- **Intégration** : la page envoie sa hauteur au site qui l'affiche dans une iframe
 
 ---
 
@@ -52,7 +51,6 @@ Le CV sera accessible sur [http://localhost:3000](http://localhost:3000)
 | [Next.js 16](https://nextjs.org/) | Framework React avec App Router |
 | [TypeScript](https://www.typescriptlang.org/) | Typage statique |
 | [Tailwind CSS](https://tailwindcss.com/) | Framework CSS |
-| [Framer Motion](https://www.framer.com/motion/) | Animations |
 | [Lucide React](https://lucide.dev/) | Icônes |
 
 ---
@@ -62,45 +60,22 @@ Le CV sera accessible sur [http://localhost:3000](http://localhost:3000)
 ```
 cv/
 ├── app/
-│   ├── globals.css      # Styles globaux
-│   ├── layout.tsx       # Layout principal
-│   └── page.tsx         # Page du CV
-├── components/
-│   ├── Education.tsx    # Section formation
-│   ├── Experience.tsx   # Section expériences
-│   ├── Header.tsx       # En-tête avec photo
-│   ├── Projects.tsx     # Section projets
-│   ├── Skills.tsx       # Section compétences
-│   └── Toolbar.tsx      # Barre d'outils (thème, impression)
+│   ├── alternance/      # Version alternance
+│   ├── globals.css      # Styles
+│   ├── layout.tsx       # Structure commune
+│   └── page.tsx         # Version stage
+├── components/          # En-tête, compétences, projets, barre d'outils
 ├── data/
-│   └── cv-data.ts       # Données du CV
-└── public/
-    └── manifest.json    # PWA manifest
+│   └── cv-data.ts       # Tout le contenu du CV
+└── public/              # Photo et PDF
 ```
 
 ---
 
-## Personnalisation
+## Mettre à jour
 
-Modifier le fichier `data/cv-data.ts` pour personnaliser le contenu :
-
-| Section | Description |
-|---------|-------------|
-| `personalInfo` | Nom, titre, contact, résumé |
-| `experience` | Historique professionnel |
-| `education` | Formation et diplômes |
-| `projects` | Projets personnels |
-| `skills` | Compétences techniques |
-| `languages` | Langues parlées |
-| `interests` | Centres d'intérêt |
-
----
-
-## Export PDF
-
-1. Cliquer sur le bouton d'impression dans la barre d'outils
-2. Sélectionner "Enregistrer au format PDF" comme destination
-3. Le CV sera exporté avec les styles d'impression optimisés
+1. Modifier `data/cv-data.ts` : `targets` contient ce qui change entre stage et alternance, le reste est commun.
+2. Remplacer les deux PDF dans `public/`, sous le même nom.
 
 ---
 
@@ -127,4 +102,4 @@ MIT License
 
 - Site : [nathan-ferre.fr](https://nathan-ferre.fr/cv)
 - GitHub : [@zoom26042604](https://github.com/zoom26042604)
-- Email : nathanferre06@gmail.com
+- Email : contact@nathan-ferre.fr

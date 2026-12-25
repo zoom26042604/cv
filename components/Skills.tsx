@@ -1,22 +1,16 @@
-'use client';
-
-import { cvData } from '../data/cv-data';
+import { skills } from '@/data/cv-data';
 
 export default function Skills() {
-  const { skills } = cvData;
-
   return (
     <section className="cv-section">
-      <h2 className="cv-section-title">Compétences</h2>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.2rem' }}>
-        {skills.map((skillGroup) => (
-          <div key={skillGroup.category} style={{ marginBottom: 0 }}>
-            <div style={{ fontSize: '0.85rem', fontWeight: 600, color: '#4b5563', marginBottom: '0.35rem' }}>
-              {skillGroup.category}
-            </div>
+      <h2 className="cv-section-title">Compétences techniques</h2>
+      <div className="cv-entries">
+        {skills.map((group) => (
+          <div key={group.category}>
+            <h3 className="cv-skill-category">{group.category}</h3>
             <div className="cv-skills-grid">
-              {skillGroup.items.map((skill, i) => (
-                <span key={i} className="cv-skill-tag">{skill}</span>
+              {group.items.map((item) => (
+                <span key={item} className="cv-skill-tag">{item}</span>
               ))}
             </div>
           </div>
