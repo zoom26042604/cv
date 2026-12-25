@@ -9,16 +9,17 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "CV - Nathan FERRE | Etudiant en Informatique",
-  description: "CV interactif de Nathan FERRE - Etudiant en Informatique",
-  keywords: ["CV", "Resume", "Etudiant", "Informatique", "Nathan FERRE"],
+  metadataBase: new URL("https://cv.nathan-ferre.fr"),
+  title: "Nathan FERRE - CV Stage Systèmes, Réseaux & DevOps",
+  description: "CV de Nathan FERRE, étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse",
+  keywords: ["CV", "Resume", "Infrastructure", "Réseaux", "DevOps", "Kubernetes", "Nathan FERRE"],
   authors: [{ name: "Nathan FERRE" }],
   icons: {
     icon: '/favicon.ico',
   },
   openGraph: {
-    title: "CV - Nathan FERRE | Etudiant en Informatique",
-    description: "CV interactif de Nathan FERRE - Etudiant en Informatique",
+    title: "Nathan FERRE - CV Stage Systèmes, Réseaux & DevOps",
+    description: "CV de Nathan FERRE, étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse",
     type: "website",
   },
 };
@@ -29,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="fr" suppressHydrationWarning className="dark">
       <body className={`${inter.variable} antialiased`}>
         {children}
       </body>
