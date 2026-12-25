@@ -1,23 +1,12 @@
-# CV de Nathan FERRE
+### Nathan FERRE
 
-Étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse.
+Je suis en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse. Mon CV existe en deux versions, à lire ici ou sur [cv.nathan-ferre.fr](https://cv.nathan-ferre.fr) :
 
-| Version | PDF | En ligne |
-|---|---|---|
-| Stage | [Nathan_FERRE_CV_Stage.pdf](Nathan_FERRE_CV_Stage.pdf) | [cv.nathan-ferre.fr](https://cv.nathan-ferre.fr) |
-| Alternance | [Nathan_FERRE_CV_Alternance.pdf](Nathan_FERRE_CV_Alternance.pdf) | [cv.nathan-ferre.fr/alternance](https://cv.nathan-ferre.fr/alternance) |
+[CV pour un stage](Nathan_FERRE_CV_Stage.pdf)\
+[CV pour une alternance](Nathan_FERRE_CV_Alternance.pdf)
 
-## Comment c'est fait
+### Le modifier
 
-Un seul fichier, `cv.typ`, écrit avec [Typst](https://typst.app), donne les deux PDF. `scripts/ats_check.sh` vérifie qu'ils restent lisibles par les logiciels de tri de CV : une page, texte extractible, sections standards, aucune image.
+Les deux PDF sortent d'un seul fichier, `cv.typ`, écrit avec [Typst](https://typst.app). La commande `make` les recompile et vérifie qu'ils restent lisibles par les logiciels de tri de CV. Il faut avoir [mise](https://mise.jdx.dev), `poppler-utils` et la police Liberation Sans.
 
-```bash
-make          # compile les deux PDF et les vérifie
-make watch    # recompile à chaque modification
-```
-
-Il faut [mise](https://mise.jdx.dev), qui installe Typst, `poppler-utils` pour la vérification et la police Liberation Sans.
-
-## Le site
-
-Le code de cv.nathan-ferre.fr est sur la branche [`site`](https://github.com/zoom26042604/cv/tree/site).
+Le code du site est sur la branche [`site`](https://github.com/zoom26042604/cv/tree/site).
