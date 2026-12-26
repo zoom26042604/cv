@@ -1,0 +1,977 @@
+:root {
+  color-scheme: dark;
+  --ink: #071a1f;
+  --night: #0a262c;
+  --petrol: #13494f;
+  --petrol-light: #1d5c61;
+  --ivory: #f6ecd9;
+  --mist: #b4cbc7;
+  --lamp: #ffb45a;
+  --ember: #ff7a5c;
+  --sun: #db5421;
+  --disc: #ffb545;
+  --shine: #ffe0a0;
+  --halo-1: #f78b34;
+  --halo-2: #e2662a;
+  --celadon: #a4e8cf;
+  --ochre: #e3a24a;
+  --brick: #a83c1a;
+  --wine: #5b2320;
+  --shaft-left: clamp(2rem, 7vw, 8.5rem);
+  --shaft-width: 8.6rem;
+  --content-left: calc(var(--shaft-left) + var(--shaft-width) + clamp(2rem, 4vw, 4.5rem));
+  --content-right: clamp(8.4rem, 10vw, 11rem);
+  --title: var(--font-title);
+  --text: var(--font-text);
+}
+:root,
+[data-season="autumn"] {
+  --sky: #1d6169;
+  --star: #4f8b8b;
+  --ray: #256a70;
+  --cloud: #2b757b;
+  --cloud-2: #37858a;
+  --far: #0f3d43;
+  --far-lit: #51382c;
+  --mid: #0c343a;
+  --mid-lit: #1c5a5c;
+  --firs: #082a30;
+  --turf: #a5642a;
+  --mound: #8c5324;
+  --mound-lit: #ab6b31;
+  --turf-2: #7f4a1f;
+  --snow: #eef5f6;
+  --leaf: #d9742e;
+  --top: #46331f;
+  --top-2: #392917;
+}
+[data-season="autumn"][data-light="night"] {
+  --sky: #0b2230;
+  --cloud: #14384a;
+  --cloud-2: #1a4356;
+  --far: #17394a;
+  --far-lit: #2f5060;
+  --mid: #102d3c;
+  --mid-lit: #1d4555;
+  --firs: #08202b;
+  --turf: #6b4a33;
+  --turf-2: #4f3525;
+  --mound: #573a28;
+  --mound-lit: #74513a;
+  --leaf: #8f4c2c;
+  --snow: #a9c0e0;
+}
+[data-season="winter"] {
+  --sky: #2c5a7a;
+  --star: #8fb4cc;
+  --ray: #376686;
+  --cloud: #406f8f;
+  --cloud-2: #4d7d9d;
+  --far: #2b4d6e;
+  --far-lit: #3d6587;
+  --mid: #1e3c5a;
+  --mid-lit: #2f5474;
+  --firs: #122a42;
+  --turf: #e6eff2;
+  --mound: #c9dce6;
+  --mound-lit: #eef5f6;
+  --turf-2: #b9d0de;
+  --leaf: #5e8a92;
+  --top: #23415a;
+  --top-2: #1b344b;
+}
+[data-season="winter"][data-light="night"] {
+  --sky: #0e1d38;
+  --cloud: #1a3052;
+  --cloud-2: #223b61;
+  --star: #9cc0de;
+  --far: #20375c;
+  --far-lit: #304f7c;
+  --mid: #162a4b;
+  --mid-lit: #233f69;
+  --firs: #0c1b36;
+  --turf: #9db7db;
+  --turf-2: #7690bb;
+  --mound: #7f9bc6;
+  --mound-lit: #a9c2e3;
+  --leaf: #3d6479;
+  --snow: #b4cae8;
+}
+[data-season="spring"] {
+  --sky: #23686b;
+  --star: #5f9c96;
+  --ray: #2a7072;
+  --cloud: #3a8283;
+  --cloud-2: #499291;
+  --far: #1f6358;
+  --far-lit: #3d8a6c;
+  --mid: #164d48;
+  --mid-lit: #2a6e5a;
+  --firs: #0e3a38;
+  --turf: #6fb765;
+  --mound: #5aa35a;
+  --mound-lit: #82c274;
+  --turf-2: #4f9550;
+  --leaf: #f49fb2;
+  --top: #1f5140;
+  --top-2: #184335;
+}
+[data-season="spring"][data-light="night"] {
+  --sky: #0d2935;
+  --cloud: #183d49;
+  --cloud-2: #1f4955;
+  --far: #184450;
+  --far-lit: #2a6163;
+  --mid: #103641;
+  --mid-lit: #1d5050;
+  --firs: #09252f;
+  --turf: #3d7a5f;
+  --turf-2: #2c5f4c;
+  --mound: #316a55;
+  --mound-lit: #478a6b;
+  --leaf: #b57892;
+  --snow: #a9c0e0;
+}
+[data-season="summer"] {
+  --sky: #14657a;
+  --star: #3f8790;
+  --ray: #1e7186;
+  --cloud: #2c8093;
+  --cloud-2: #3a90a2;
+  --far: #14606a;
+  --far-lit: #3f7f63;
+  --mid: #0e4a52;
+  --mid-lit: #1f7468;
+  --firs: #093840;
+  --turf: #46964f;
+  --mound: #3a8547;
+  --mound-lit: #57a35a;
+  --turf-2: #33773f;
+  --leaf: #35a06a;
+  --top: #1c5038;
+  --top-2: #16422e;
+}
+[data-season="summer"][data-light="night"] {
+  --sky: #09283a;
+  --cloud: #133a4f;
+  --cloud-2: #1a475d;
+  --far: #114558;
+  --far-lit: #246062;
+  --mid: #0c3646;
+  --mid-lit: #185257;
+  --firs: #072733;
+  --turf: #2d6a55;
+  --turf-2: #205344;
+  --mound: #275f4e;
+  --mound-lit: #3a7d62;
+  --leaf: #22665a;
+  --snow: #a9c0e0;
+}
+[data-season="winter"] {
+  --flake: visible;
+}
+[data-season="winter"] .garland {
+  display: block;
+}
+[data-season="spring"] .bloom {
+  display: block;
+}
+[data-season="winter"] .clouds,
+[data-season="summer"] .stars,
+[data-season="spring"] .stars {
+  display: none;
+}
+.snowcap,
+.snow {
+  fill: var(--snow);
+  visibility: var(--flake, hidden);
+}
+.snowcap.low {
+  fill: color-mix(in srgb, var(--snow), var(--far) 38%);
+}
+.snow.low {
+  fill: color-mix(in srgb, var(--snow), var(--firs) 26%);
+}
+.bloom {
+  fill: #ffd0d8;
+}
+.garland path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+.garland .g1 {
+  fill: #ff7a5c;
+  stroke: none;
+}
+.garland .g2 {
+  fill: #ffd28a;
+  stroke: none;
+}
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  position: relative;
+  margin: 0;
+  background: var(--night);
+  color: var(--ivory);
+  font: 400 1.125rem/1.6 var(--text);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--title);
+  font-weight: 400;
+  line-height: 0.95;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 0.1em;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--lamp);
+  outline-offset: 4px;
+}
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.4rem 0.8rem;
+  background: var(--ivory);
+  color: var(--ink);
+  font: 400 1.3rem/1.1 var(--title);
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--lamp);
+}
+.plain {
+  font: 400 1.3rem/1.1 var(--title);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.75rem;
+}
+.edge {
+  fill: var(--ink);
+  stroke: var(--ink);
+  stroke-linejoin: round;
+}
+.surface {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--sky);
+  transition: background 0.6s;
+}
+.sky,
+.stars,
+.night-stars,
+.range,
+.weather {
+  position: absolute;
+  inset: 0;
+}
+.sky {
+  overflow: hidden;
+}
+.stars path {
+  fill: var(--star);
+}
+.sun {
+  position: absolute;
+  right: 5%;
+  top: 54%;
+  width: clamp(34rem, min(52vw, 108vh), 72rem);
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+}
+.sun svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.light-ring {
+  fill: var(--cloud-2);
+  opacity: 0.2;
+}
+.disc {
+  fill: #ff9d4a;
+}
+.disc-core {
+  fill: #ffc266;
+}
+.strips {
+  fill: var(--sky);
+}
+.clouds {
+  position: absolute;
+  left: -2%;
+  top: 0;
+  width: 104%;
+  height: 48%;
+}
+.c1,
+.c3 {
+  fill: var(--cloud);
+}
+.c2 {
+  fill: var(--cloud-2);
+}
+.range {
+  top: auto;
+  width: 100%;
+  pointer-events: none;
+}
+.far {
+  height: 54%;
+}
+.far {
+  --stone: var(--far);
+  --glint: var(--far-lit);
+}
+.mid {
+  --stone: var(--mid);
+  --glint: var(--mid-lit);
+}
+.range .stone {
+  fill: var(--stone);
+}
+.range .glint {
+  fill: var(--glint);
+}
+.glint-2 {
+  fill: color-mix(in srgb, var(--glint), var(--stone) 48%);
+}
+.gully {
+  fill: color-mix(in srgb, var(--stone), var(--ink) 26%);
+}
+.mid {
+  height: 33%;
+}
+.firs {
+  --needle: var(--firs);
+}
+.firs.back {
+  --needle: color-mix(in srgb, var(--firs), var(--mid) 55%);
+}
+.needle {
+  fill: var(--needle);
+}
+.needle-2 {
+  fill: color-mix(in srgb, var(--needle), var(--mid-lit) 34%);
+}
+.bark {
+  fill: #33241c;
+}
+.bark-2 {
+  fill: #5d4230;
+}
+.inked {
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.thin {
+  stroke: var(--ink);
+  stroke-width: 2.4;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+.garland,
+.bloom {
+  display: none;
+}
+.weather {
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+.hello > * {
+  pointer-events: auto;
+  width: fit-content;
+}
+.hello {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  padding: clamp(3.5rem, 8vh, 7rem) var(--content-right) 1rem var(--content-left);
+}
+.hello h1 {
+  font-size: min(clamp(4.6rem, min(13vw, 23vh), 15rem), 19vw);
+  line-height: 0.8;
+  text-shadow: 0.028em 0.036em 0 var(--ink);
+  letter-spacing: -0.015em;
+}
+.hello h1 span {
+  display: block;
+}
+.looking {
+  max-width: 29rem;
+  margin-top: 0.8rem;
+  padding: 0.55rem 0.9rem 0.65rem;
+  background: var(--ink);
+  color: #ffd694;
+  font-size: clamp(1.05rem, 1.25vw, 1.2rem);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.hello .actions {
+  margin-top: 1.6rem;
+}
+.controls {
+  position: absolute;
+  z-index: 6;
+  top: 1.2rem;
+  right: clamp(1rem, 2.4vw, 2.6rem);
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font: 400 1.15rem var(--title);
+}
+.controls a {
+  margin-left: 0.3rem;
+}
+.seasons {
+  display: flex;
+  padding: 0.25rem;
+  background: var(--ink);
+}
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--ink);
+}
+.controls button svg {
+  width: 1.6rem;
+  height: 1.6rem;
+  transition: transform 0.25s ease-out;
+}
+.controls button:hover svg {
+  transform: translateY(-2px);
+}
+.seasons [aria-pressed="true"] {
+  background: var(--petrol-light);
+  box-shadow: inset 0 -0.22rem var(--lamp);
+}
+.pink {
+  fill: #ff9fb0;
+}
+.gold {
+  fill: #ffc24a;
+}
+.rust {
+  fill: #ff7a4a;
+}
+.vein {
+  fill: none;
+  stroke: #7c2c18;
+  stroke-width: 3;
+}
+.ice {
+  fill: none;
+  stroke: #d5eef5;
+  stroke-width: 3.6;
+  stroke-linecap: round;
+}
+.pause path {
+  fill: var(--ivory);
+}
+.play-icon,
+[data-still] .bars-icon {
+  display: none;
+}
+[data-still] .play-icon {
+  display: inline;
+}
+.ground {
+  position: relative;
+  isolation: isolate;
+  margin-top: auto;
+  --g: clamp(9rem, 25vh, 17rem);
+  height: var(--g);
+}
+.town {
+  position: absolute;
+  right: 2.5%;
+  bottom: 1.8rem;
+  height: calc(122% - 0.7rem);
+  max-width: 56%;
+}
+.turf {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  display: block;
+  width: 100%;
+  height: 2.3rem;
+}
+.grass {
+  fill: var(--turf);
+}
+.grass-shade {
+  fill: var(--turf-2);
+}
+.ink {
+  fill: var(--ink);
+}
+.brick {
+  fill: #c9562f;
+}
+.brick-2 {
+  fill: #e07a4b;
+}
+.roof {
+  fill: #7c2c18;
+}
+.stonework {
+  fill: var(--ivory);
+}
+.lit {
+  fill: #ffd28a;
+}
+.leaf {
+  fill: var(--leaf);
+}
+.leaf-low {
+  fill: color-mix(in srgb, var(--leaf), var(--ink) 34%);
+}
+.leaf-lit {
+  fill: color-mix(in srgb, var(--leaf), #ffe9b8 34%);
+}
+.speck {
+  fill: none;
+  stroke: color-mix(in srgb, var(--leaf), var(--ink) 46%);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+[data-season="winter"] .crown {
+  display: none;
+}
+.base {
+  --earth: #0b2a30;
+  --earth-2: #12393f;
+  --rim: #04130f;
+}
+.cut {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  height: 4.5rem;
+  margin-bottom: -1.7rem;
+  overflow: visible;
+}
+.cut-shade {
+  fill: var(--earth-2);
+}
+.cut-earth {
+  fill: var(--earth);
+}
+.pebbles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.pebble {
+  fill: var(--earth-2);
+}
+.back {
+  fill: #0f3d43;
+}
+.floor {
+  fill: var(--ink);
+}
+.shade {
+  fill: var(--ink);
+}
+.shaft {
+  position: absolute;
+  z-index: 3;
+  left: var(--shaft-left);
+  top: -1.4rem;
+  bottom: 0;
+  width: var(--shaft-width);
+  background: var(--ink);
+  pointer-events: none;
+  overflow: clip;
+}
+.shaft::before,
+.shaft::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background: repeating-linear-gradient(#24565a 0 2.6rem, #16393e 2.6rem 3rem);
+}
+.shaft::before {
+  left: 0.55rem;
+}
+.shaft::after {
+  right: 0.55rem;
+}
+.cabin {
+  position: sticky;
+  top: calc(50vh - 5.2rem);
+  width: 7.2rem;
+  margin: 0 auto;
+}
+.cabin::before {
+  content: "";
+  position: absolute;
+  left: calc(50% - 1.5px);
+  bottom: 98%;
+  width: 3px;
+  height: 60vh;
+  background: #4b7a7c;
+}
+.cabin svg {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+.cage-back {
+  fill: #113f45;
+}
+.glow {
+  fill: #2f7577;
+}
+.cage {
+  fill: none;
+  stroke: var(--lamp);
+  stroke-width: 5;
+}
+.cage-roof,
+.cage-floor {
+  fill: var(--lamp);
+}
+.hook {
+  stroke: var(--lamp);
+  stroke-width: 6;
+}
+.side {
+  fill: #b8482a;
+}
+.to {
+  margin: 1.3rem 0 1.2rem;
+  line-height: 1.7;
+}
+.deep {
+  --on: var(--ivory);
+  position: relative;
+  padding: 3rem clamp(1.25rem, 5vw, 6rem) 6rem;
+  background: var(--earth);
+  color: var(--on);
+}
+.out {
+  margin-top: 0.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1.4rem;
+}
+.out > p,
+.out > ul {
+  width: 100%;
+}
+.next {
+  max-width: 80rem;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.6rem;
+  margin-top: 6rem;
+}
+.next a {
+  display: grid;
+  gap: 0.5rem;
+  align-content: space-between;
+  min-height: 9.5rem;
+  padding: 1.4rem 1.6rem 1.6rem;
+  background: var(--rim);
+  color: var(--ivory);
+  text-decoration: none;
+}
+.next b {
+  font: 400 clamp(1.6rem, 3vw, 2.9rem)/0.95 var(--title);
+}
+.next a:hover {
+  background: var(--ink);
+}
+.list {
+  background: var(--night);
+}
+.list main {
+  padding-top: 6.5rem;
+}
+.list h1 {
+  margin-inline: clamp(1.25rem, 5vw, 6rem);
+}
+.list h1 {
+  font-size: min(clamp(3.2rem, 9vw, 9rem), 17vw);
+}
+.count {
+  font-weight: 600;
+}
+.pane,
+.lamp .glass {
+  fill: #1d4a52;
+}
+.lamp .pool {
+  display: none;
+}
+[data-light="night"] :is(.pane, .lamp .glass) {
+  fill: #ffd28a;
+}
+[data-light="night"] .lamp .pool {
+  display: block;
+  fill: #ffd28a;
+  opacity: 0.16;
+}
+.moon,
+.night-stars {
+  display: none;
+}
+.moon {
+  position: absolute;
+  right: 17%;
+  top: 35%;
+  width: clamp(13rem, min(21vw, 44vh), 27rem);
+  transform: translateY(-50%);
+}
+.moon svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.moon-dark {
+  fill: #1a3247;
+}
+.moon-lit {
+  fill: #f3ead0;
+}
+.moon .light-ring {
+  fill: #cfe0ea;
+  opacity: 0.05;
+}
+.seas {
+  fill: #e2d5b3;
+}
+.night-stars {
+  fill: #f6ecd9;
+}
+[data-light="night"] :is(.moon, .night-stars) {
+  display: block;
+}
+[data-light="night"] .sun,
+[data-light="day"] .stars {
+  display: none;
+}
+[data-light="night"] .town {
+  --b1: #7a3623;
+  --b2: #91513a;
+  --b3: #4a1a11;
+  --b4: #a59c8b;
+}
+[data-light="day"] .town .lit {
+  fill: #1d4a52;
+}
+[data-light="day"] .garland {
+  opacity: 0.85;
+}
+.town {
+  --t: transparent;
+  --m: 0%;
+}
+[data-light="night"] .town {
+  --t: #0b1a34;
+  --m: 46%;
+}
+.town .brick {
+  fill: color-mix(in srgb, #c9562f, var(--t) var(--m));
+}
+.town .brick-2 {
+  fill: color-mix(in srgb, #dd7848, var(--t) var(--m));
+}
+.town .roof {
+  fill: color-mix(in srgb, #8a3420, var(--t) var(--m));
+}
+.town .stonework,
+.town .cream {
+  fill: color-mix(in srgb, #f3e3c5, var(--t) var(--m));
+}
+.plaster-1 {
+  fill: color-mix(in srgb, #efc489, var(--t) var(--m));
+}
+.spire {
+  fill: color-mix(in srgb, #7d6a62, var(--t) var(--m));
+}
+.spire-2 {
+  fill: color-mix(in srgb, #a08c80, var(--t) var(--m));
+}
+.town .blue {
+  fill: color-mix(in srgb, #5f93b8, var(--t) var(--m));
+}
+.town .green-door {
+  fill: color-mix(in srgb, #2f7f63, var(--t) var(--m));
+}
+.town .red {
+  fill: color-mix(in srgb, #cf3f2c, var(--t) var(--m));
+}
+.town .wood {
+  fill: color-mix(in srgb, #6d3f28, var(--t) var(--m));
+}
+.town .box {
+  fill: #5a3421;
+}
+.clock {
+  fill: #fff3d6;
+}
+.bell,
+.knob,
+.gold-ball {
+  fill: #e2a53a;
+}
+.gold-line {
+  fill: none;
+  stroke: #e2a53a;
+  stroke-width: 2.4;
+}
+.mortar,
+.tile-row,
+.slat,
+.glazing,
+.rail-line,
+.beam-line,
+.bike {
+  fill: none;
+}
+.mortar {
+  stroke: #7c2c18;
+  stroke-width: 1.3;
+  opacity: 0.42;
+}
+.tile-row {
+  stroke: #000;
+  stroke-width: 1.4;
+  opacity: 0.26;
+}
+.slat {
+  stroke: #000;
+  stroke-width: 1;
+  opacity: 0.32;
+}
+.glazing {
+  stroke: var(--ink);
+  stroke-width: 1.7;
+}
+.rail-line {
+  stroke: var(--ink);
+  stroke-width: 1.6;
+}
+.rail-line.stone {
+  stroke: color-mix(in srgb, #f3e3c5, var(--t) var(--m));
+  stroke-width: 2.4;
+}
+.beam-line {
+  stroke: #5a3421;
+  stroke-width: 5;
+}
+.bike {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+.shade-1 {
+  fill: #1a0f1c;
+  opacity: 0.2;
+}
+.dent {
+  fill: #1a0f1c;
+  opacity: 0.34;
+}
+.curtain {
+  fill: #fff3d6;
+  opacity: 0.32;
+}
+.pane.out {
+  fill: #1d3f4a;
+}
+.posy-1 {
+  fill: #ff7a5c;
+}
+.posy-2 {
+  fill: #ffd28a;
+}
+[data-season="winter"] .posy {
+  display: none;
+}
+.light path,
+.light circle {
+  transition: none;
+}
+.day-icon path {
+  fill: none;
+  stroke: #ffc24a;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+.night-icon {
+  fill: #f3ead0;
+}
+.day-icon,
+[data-light="night"] .night-icon {
+  display: none;
+}
+[data-light="night"] .day-icon {
+  display: inline;
+}
+[data-still] *,
+[data-still] *::before,
+[data-still] *::after {
+  animation-play-state: paused !important;
+}

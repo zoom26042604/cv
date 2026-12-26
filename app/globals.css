@@ -1,56 +1,58 @@
-:root {
-  --ink: #081a1f;
-  --petrol: #13494f;
-  --ivory: #f7ecda;
-  --sun: #dd5522;
-  --ochre: #e3a048;
-  --brick: #a5391a;
-  --earth: #5f1d0a;
-  --title: var(--font-title), Impact, sans-serif;
-}
+:root { --horizon: clamp(38rem, 100svh, 62rem); --foot: 5rem; --edge: max(0rem, (100vw - 104rem) / 2); }
 
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--ochre); color: var(--ink); font: 500 1.2rem/1.5 var(--font-text), sans-serif; -webkit-font-smoothing: antialiased; }
-a { color: inherit; }
 img { display: block; width: 100%; height: auto; }
-:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
+.filters { position: absolute; }
+.controls { left: 1rem; flex-wrap: wrap; justify-content: flex-end; pointer-events: none; }
+.controls button { pointer-events: auto; }
+
+.scenery { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
+.surface { height: var(--horizon); min-height: 0; }
+.sun { right: auto; left: calc(var(--edge) + clamp(0rem, 6vw, 10rem)); top: 60%; width: clamp(28rem, 42vw, 50rem); }
+.moon { right: auto; left: calc(var(--edge) + clamp(12rem, 16vw, 16rem)); top: 57%; width: clamp(12rem, 19vw, 24rem); }
+.shaft { left: calc(var(--edge) + var(--shaft-left)); }
+.town { right: auto; left: calc(var(--edge) + 1.5rem); max-width: none; }
+.earth { --earth: var(--ochre); --earth-2: #cd8833; position: absolute; inset: var(--horizon) 0 0; background: var(--earth); }
 
 main {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(15rem, 1fr) minmax(0, 56rem);
+  grid-template-columns: minmax(19rem, 1fr) minmax(0, 54rem);
   align-items: start;
-  gap: clamp(2rem, 5vw, 6rem);
-  max-width: 96rem;
+  gap: clamp(2rem, 4vw, 5rem);
+  max-width: 104rem;
   margin: 0 auto;
-  padding: clamp(2rem, 6vh, 4rem) clamp(1.25rem, 5vw, 5rem) 5rem;
+  padding: 5.4rem clamp(1.25rem, 4vw, 5rem) var(--foot);
 }
+.hello { padding: 0; }
+.hello h1 { font-size: clamp(4.6rem, 8.4vw, 9rem); line-height: 0.86; white-space: nowrap; }
+.lost { min-height: calc(var(--horizon) + 8rem); }
+.lost h1 { white-space: normal; }
+.lost .actions { margin-top: 2rem; }
+.looking { margin-top: 1.6rem; }
 
-.scenery { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; }
-.sun { fill: var(--sun); }
-.far { fill: var(--brick); }
-.near { fill: var(--earth); }
-
-.intro { position: sticky; top: clamp(2rem, 6vh, 4rem); display: grid; justify-items: start; }
-.home { font: 400 1.25rem/1.2 var(--title); text-underline-offset: 0.25em; }
-h1 { margin: 3rem 0 1.2rem; font: 400 clamp(4rem, 6.4vw, 6.6rem)/0.9 var(--title); white-space: nowrap; }
-.button { margin-top: 2rem; padding: 0.85rem 1.5rem 0.95rem; background: var(--ink); color: var(--ivory); font: 400 1.4rem/1.1 var(--title); text-decoration: none; clip-path: polygon(0 4%, 98% 0, 100% 95%, 2% 100%); }
-.button:hover { background: var(--petrol); }
-
-.desk { position: relative; padding-top: 5.2rem; }
-nav { position: absolute; left: 1.5rem; top: 2.1rem; display: flex; gap: 0.5rem; }
-nav a { height: 3.4rem; padding: 0.75rem 1.4rem 0; background: var(--earth); color: var(--ivory); font: 400 1.35rem/1.1 var(--title); text-decoration: none; clip-path: polygon(5% 0, 96% 3%, 100% 100%, 0 100%); }
-nav a:hover { background: var(--brick); }
-nav a[aria-current] { background: var(--petrol); }
-.azrael { position: absolute; z-index: 1; right: 5%; top: 2.35rem; width: 6.2rem; pointer-events: none; }
-.sheet { position: relative; display: block; background: white; }
+.desk { position: relative; padding-top: 3.3rem; }
+nav { position: absolute; left: 0; top: 0; display: flex; gap: 0.3rem; padding: 0.4rem 0.4rem 0; background: var(--ink); }
+nav a { padding: 0.6rem 1.2rem 0; height: 2.9rem; background: #143a41; color: var(--ivory); font: 400 1.3rem/1.2 var(--title); text-decoration: none; }
+nav a:hover { background: var(--petrol-light); }
+nav a[aria-current] { background: var(--lamp); color: var(--ink); }
+.azrael { position: absolute; z-index: 1; right: 5%; top: 0.45rem; width: 6.2rem; pointer-events: none; }
+.sheet { position: relative; display: block; overflow: hidden; background: white; }
+.sheet img { transform: scale(1.004); }
 
 @media (max-width: 60rem) {
-  main { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; padding: 1.25rem 0.75rem 3rem; }
-  .intro { position: static; padding: 0 0.5rem; }
-  h1 { margin: 2rem 0 0.75rem; }
-  .button { margin-top: 1.25rem; }
-  nav { left: 0.75rem; }
+  :root { --horizon: 35rem; --foot: 3rem; }
+  main { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 5rem 0.75rem var(--foot); }
+  .hello { height: calc(var(--horizon) - 2.2rem); padding: 0 0.5rem; }
+  .hello h1 { font-size: min(24vw, 9rem); }
+  .hello .actions { gap: 0.9rem 1.4rem; }
+  .shaft { display: none; }
+  .cut { width: 260%; }
+  .ground { --g: 8rem; }
+  .town { left: 50%; transform: translateX(-50%); }
+  .sun { left: 38%; width: 22rem; top: 58%; }
+  .moon { left: 60%; width: 8.5rem; top: 59%; }
 }
 
-@media (max-width: 30rem) { .azrael { width: 4.6rem; top: 2.75rem; right: 2%; } }
+@media (min-width: 38rem) and (max-width: 60rem) { .sun { left: 55%; } .moon { left: 68%; } }
+
+@media (max-width: 30rem) { .azrael { width: 4.6rem; top: 1.3rem; right: 2%; } }

@@ -18,6 +18,7 @@ export default [
     rules: {
       ...nextPlugin.configs.recommended.rules,
       "react/react-in-jsx-scope": "off",
+      "@next/next/no-sync-scripts": "off",
     },
   },
 ];

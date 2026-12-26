@@ -13,16 +13,13 @@ export default function CvPage({ path }: { path: string }) {
   return (
     <main>
       <FrameHeight />
-      <svg className="scenery" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <circle className="sun" cx="1440" cy="270" r="215" />
-        <path className="far" d="M0 640L150 520L270 600L430 470L590 620L760 510L930 630L1110 500L1290 610L1450 520L1600 600V900H0Z" />
-        <path className="near" d="M0 760L210 690L420 750L660 680L900 755L1150 690L1380 750L1600 700V900H0Z" />
-      </svg>
-      <div className="intro">
-        <a className="home" href="https://nathan-ferre.fr">nathan-ferre.fr</a>
+      <div className="hello">
         <h1>Mon CV</h1>
-        <p>{about}</p>
-        <a href={`${file}.pdf`} download className="button">Télécharger en PDF</a>
+        <p className="looking">{about}</p>
+        <p className="actions">
+          <a href={`${file}.pdf`} download className="button">Télécharger en PDF</a>
+          <a href="https://nathan-ferre.fr" className="plain">Voir mon portfolio</a>
+        </p>
       </div>
       <div className="desk">
         <nav aria-label="Version du CV">
