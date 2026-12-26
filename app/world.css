@@ -17,9 +17,6 @@
   --ochre: #e3a24a;
   --brick: #a83c1a;
   --wine: #5b2320;
-  --shaft-left: clamp(2rem, 7vw, 8.5rem);
-  --shaft-width: 8.6rem;
-  --content-left: calc(var(--shaft-left) + var(--shaft-width) + clamp(2rem, 4vw, 4.5rem));
   --content-right: clamp(8.4rem, 10vw, 11rem);
   --title: var(--font-title);
   --text: var(--font-text);
@@ -214,7 +211,6 @@
   box-sizing: border-box;
 }
 html {
-  scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
 }
 body {
@@ -436,7 +432,6 @@ button {
   position: relative;
   z-index: 2;
   pointer-events: none;
-  padding: clamp(3.5rem, 8vh, 7rem) var(--content-right) 1rem var(--content-left);
 }
 .hello h1 {
   font-size: min(clamp(4.6rem, min(13vw, 23vh), 15rem), 19vw);
@@ -628,71 +623,6 @@ button {
 }
 .shade {
   fill: var(--ink);
-}
-.shaft {
-  position: absolute;
-  z-index: 3;
-  left: var(--shaft-left);
-  top: -1.4rem;
-  bottom: 0;
-  width: var(--shaft-width);
-  background: var(--ink);
-  pointer-events: none;
-  overflow: clip;
-}
-.shaft::before,
-.shaft::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: repeating-linear-gradient(#24565a 0 2.6rem, #16393e 2.6rem 3rem);
-}
-.shaft::before {
-  left: 0.55rem;
-}
-.shaft::after {
-  right: 0.55rem;
-}
-.cabin {
-  position: sticky;
-  top: calc(50vh - 5.2rem);
-  width: 7.2rem;
-  margin: 0 auto;
-}
-.cabin::before {
-  content: "";
-  position: absolute;
-  left: calc(50% - 1.5px);
-  bottom: 98%;
-  width: 3px;
-  height: 60vh;
-  background: #4b7a7c;
-}
-.cabin svg {
-  position: relative;
-  display: block;
-  width: 100%;
-}
-.cage-back {
-  fill: #113f45;
-}
-.glow {
-  fill: #2f7577;
-}
-.cage {
-  fill: none;
-  stroke: var(--lamp);
-  stroke-width: 5;
-}
-.cage-roof,
-.cage-floor {
-  fill: var(--lamp);
-}
-.hook {
-  stroke: var(--lamp);
-  stroke-width: 6;
 }
 .side {
   fill: #b8482a;
@@ -974,4 +904,10 @@ button {
 [data-still] *::before,
 [data-still] *::after {
   animation-play-state: paused !important;
+}
+.root {
+  fill: none;
+  stroke: #b97420;
+  stroke-width: 5;
+  stroke-linecap: round;
 }
