@@ -121,13 +121,16 @@
 #section("Projets")
 #entry("Homelab personnel - Docker, puis Kubernetes (K3s)", "Janv. 2024 - Présent", subtitle: "Projet personnel")
 - Débuts avec Docker et Docker Compose. Depuis 2026, mes applications tournent sur K3s, sur un VPS Debian : chaque modification passe par Git, puis Argo CD la déploie (Helm, GitOps).
-- Monitoring avec Grafana et Prometheus, suivi de disponibilité avec Uptime Kuma, Traefik en reverse proxy et certificats HTTPS.
+- Monitoring avec Grafana et Prometheus, suivi de disponibilité avec Uptime Kuma, reverse proxy Traefik en HTTPS.
 
 #v(0.25em)
 #entry("Système d'information d'entreprise virtualisé - Nordis Distribution", "Oct. 2026 - Nov. 2026", subtitle: "Projet académique - Ynov Campus Toulouse")
 - SI complet pour une entreprise fictive de 5 services : 6 VLAN filtrés par pfSense, Active Directory, DNS, DHCP, GPO et WSUS sous Windows Server 2025.
 - Serveur de fichiers avec Storage Spaces et quotas, serveur Debian joint au domaine (RAID 1, LVM, journaux centralisés), rédaction du dossier d'exploitation.
-- En parallèle (TP stockage et sauvegarde, en binôme) : NAS Synology virtualisé, choix du RAID, cible iSCSI, sauvegardes Veeam et Windows Server Backup.
+
+#v(0.25em)
+#entry("Stockage et sauvegarde - NAS Synology et Veeam", "Nov. 2026 - Déc. 2026", subtitle: "Projet académique en binôme - Ynov Campus Toulouse")
+NAS Synology virtualisé joint à Active Directory, choix du RAID, cible iSCSI, sauvegardes Windows Server Backup et Veeam. J'ai restauré un serveur complet sur une machine vide et monté un stockage objet S3 avec Docker.
 
 #v(0.25em)
 #entry("Infrastructure réseau sécurisée multi-sites", "Mars 2026 - Juin 2026", subtitle: "Projet académique en binôme - Ynov Campus Toulouse")
@@ -145,7 +148,7 @@ J'encadre chaque semaine 3 groupes de 4 à 6 joueurs, de tous âges et de tous n
 // ---------- Formation ----------
 #section("Formation")
 #entry("Bachelor Informatique - Infrastructure & Réseaux", "2024 - 2027", subtitle: "Ynov Campus Toulouse")
-En cours (2026 - 2027) : titre RNCP niveau 6 (Bac+3) Administrateur systèmes, réseaux et bases de données (RNCP41996)
+En cours : titre RNCP niveau 6 (Bac+3) Administrateur systèmes, réseaux et bases de données (RNCP41996)
 #v(0.2em)
 #entry("Baccalauréat STI2D", "2021 - 2024", subtitle: "Lycée Saint-Exupéry - Blagnac")
 
