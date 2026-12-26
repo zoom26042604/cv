@@ -40,9 +40,12 @@ nav a[aria-current] { background: var(--lamp); color: var(--ink); }
 .azrael { position: absolute; z-index: 1; right: 5%; top: 0.45rem; width: 6.2rem; pointer-events: none; }
 .sheet { position: relative; display: block; overflow: hidden; background: white; }
 .sheet img { transform: scale(1.004); }
+footer { position: absolute; left: clamp(1.25rem, 4vw, 5rem); bottom: 1.6rem; color: var(--ink); font-size: 1rem; }
+footer :focus-visible { outline-color: var(--ink); }
 
 @media (max-width: 60rem) {
-  :root { --horizon: 36.8rem; --foot: 3rem; }
+  footer { left: 50%; bottom: 0.8rem; transform: translateX(-50%); }
+  :root { --horizon: 36.8rem; --foot: 3.4rem; }
   main { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 5rem 0.75rem var(--foot); }
   .hello { height: calc(var(--horizon) - 2.2rem); padding: 0 0.5rem; }
   .hello h1 { font-size: min(24vw, 9rem); }

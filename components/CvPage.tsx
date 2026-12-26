@@ -1,6 +1,5 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import FrameHeight from './FrameHeight';
 
 const versions = [
   { label: 'Stage', path: '/', file: '/Nathan_FERRE_CV_Stage', about: 'Trois mois minimum, dès que possible.' },
@@ -12,7 +11,6 @@ export default function CvPage({ path }: { path: string }) {
 
   return (
     <main>
-      <FrameHeight />
       <div className="hello">
         <h1>Mon CV</h1>
         <p className="looking">{about}</p>
@@ -34,6 +32,9 @@ export default function CvPage({ path }: { path: string }) {
           <Image unoptimized priority src={`${file}.svg`} width={595} height={842} alt={`CV ${label} de Nathan FERRE, ouvrir le PDF pour lire le texte`} />
         </a>
       </div>
+      <footer>
+        <a href="https://nathan-ferre.fr/mentions-legales/">Mentions légales</a>
+      </footer>
     </main>
   );
 }
