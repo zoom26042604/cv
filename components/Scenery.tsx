@@ -55,7 +55,11 @@ const sky = {
   moon: moonArt(),
 };
 const pebbles = scatter('cv', 34)
-  .map(({ id, x, y, size, turn }) => `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" overflow="visible"><path class="pebble" transform="rotate(${turn.toFixed(0)})" d="${stone(id, size)}"/></svg>`)
+  .map(({ id, x, y, size, turn, kind, aside }) => {
+    const root = aside && kind < 0.3;
+    const d = root ? 'M0 0Q14 12 8 28T18 56M10 22Q22 26 30 20' : stone(id, size);
+    return `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" overflow="visible"><path class="${root ? 'root' : 'pebble'}" transform="rotate(${turn.toFixed(0)})" d="${d}"/></svg>`;
+  })
   .join('');
 
 export default function Scenery() {
@@ -121,19 +125,6 @@ export default function Scenery() {
             <path className="cut-earth" transform="translate(0 26)" d={ridge('cv', 2400, 90, 74)} />
           </svg>
           <svg className="pebbles" width="100%" height="100%" {...html(pebbles)} />
-          <div className="shaft">
-            <div className="cabin">
-              <svg viewBox="0 0 120 170">
-                <path className="cage-back" d="M8 26H112V158H8Z" />
-                <path className="glow" d="M44 30H76L108 158H12Z" />
-                <image href="/nathan.svg" x="12" y="38" width="96" height="120" />
-                <path className="cage" d="M8 26V158M112 26V158M8 126H112M34 126V158M60 126V158M86 126V158" />
-                <path className="cage-roof" d="M2 28L20 12H100L118 28Z" />
-                <path className="cage-floor" d="M2 156H118V168H2Z" />
-                <path className="hook" d="M60 0V14" />
-              </svg>
-            </div>
-          </div>
         </div>
       </div>
       <Controls />
