@@ -2,7 +2,7 @@
 
 import { useEffect } from 'react';
 import { cloud, fir, massif, moonArt, sunArt, wood, type Peak } from '@/world/land';
-import { random, ridge, scatter, stone } from '@/world/rough';
+import { random, scatter, stone } from '@/world/rough';
 import { bank } from '@/world/scenery';
 import { changeSeasons, followTheSky, letItFall } from '@/world/season';
 import { moonPath } from '@/world/sky';
@@ -120,9 +120,8 @@ export default function Scenery() {
           </div>
         </div>
         <div className="earth">
-          <svg className="cut" viewBox="0 0 2400 90" preserveAspectRatio="none">
-            <path className="cut-shade" d={ridge('cv-back', 2400, 90, 60)} />
-            <path className="cut-earth" transform="translate(0 26)" d={ridge('cv', 2400, 90, 74)} />
+          <svg className="cut" viewBox="0 0 1900 40" preserveAspectRatio="none">
+            <path className="cut-earth" d={bank('cv', 1900, 40, 210, 26)} />
           </svg>
           <svg className="pebbles" width="100%" height="100%" {...html(pebbles)} />
         </div>
