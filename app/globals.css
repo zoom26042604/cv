@@ -7,7 +7,7 @@ img { display: block; width: 100%; height: auto; }
 
 .scenery { position: absolute; z-index: -1; inset: 0; overflow: hidden; }
 .surface { height: var(--horizon); min-height: 0; }
-.sun { right: auto; left: calc(var(--edge) + clamp(0rem, 6vw, 10rem)); top: 60%; width: clamp(28rem, 42vw, 50rem); }
+.sun { right: auto; left: calc(var(--edge) + clamp(0rem, 6vw, 10rem)); top: 60%; width: clamp(20rem, min(42vw, 74vh), 50rem); }
 .moon { right: auto; left: calc(var(--edge) + clamp(12rem, 16vw, 16rem)); top: 57%; width: clamp(12rem, 19vw, 24rem); }
 .town { right: auto; left: calc(var(--edge) + 1.5rem); max-width: none; bottom: 4.55rem; }
 .turf { height: 5.3rem; }
@@ -28,8 +28,9 @@ main {
 .hello { padding: 0; }
 .hello h1 { font-size: clamp(4.6rem, 8.4vw, 9rem); line-height: 0.86; white-space: nowrap; }
 .lost { min-height: calc(var(--horizon) + 8rem); }
-.lost h1 { white-space: normal; }
+.hello.lost-words h1 { white-space: normal; font-size: min(15vw, 9rem); }
 .lost .actions { margin-top: 2rem; }
+.large { display: none; }
 .looking { margin-top: 1.6rem; }
 
 .desk { position: relative; padding-top: 3.3rem; }
@@ -38,8 +39,10 @@ nav a { padding: 0.6rem 1.2rem 0; height: 2.9rem; background: #143a41; color: va
 nav a:hover { background: var(--petrol-light); }
 nav a[aria-current] { background: var(--lamp); color: var(--ink); }
 .azrael { position: absolute; z-index: 1; right: 5%; top: 0.45rem; width: 6.2rem; pointer-events: none; }
-.sheet { position: relative; display: block; overflow: hidden; background: white; }
-.sheet img { transform: scale(1.004); }
+.sheet { position: relative; display: block; overflow: hidden; background: linear-gradient(var(--petrol) 12%, white 12%); }
+.sheet:focus-visible { box-shadow: 0 0 0 4px var(--ink); }
+.sheet img { transform: scale(1.004); color: var(--ink) !important; }
+:root:not([data-light]) :is(.stars, .controls) { display: none; }
 footer { position: absolute; left: clamp(1.25rem, 4vw, 5rem); bottom: 1.6rem; color: var(--ink); font-size: 1rem; }
 footer :focus-visible { outline-color: var(--ink); }
 
@@ -49,6 +52,7 @@ footer :focus-visible { outline-color: var(--ink); }
   main { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 5rem 0.75rem var(--foot); }
   .hello { height: calc(var(--horizon) - 2.2rem); padding: 0 0.5rem; }
   .hello h1 { font-size: min(24vw, 9rem); }
+  .large { display: inline; }
   .hello .actions { gap: 0.9rem 1.4rem; }
   .ground { --g: 8rem; }
   .town { left: 50%; transform: translateX(-50%); }
@@ -59,3 +63,16 @@ footer :focus-visible { outline-color: var(--ink); }
 @media (min-width: 38rem) and (max-width: 60rem) { .sun { left: 55%; } .moon { left: 68%; } }
 
 @media (max-width: 30rem) { .azrael { width: 4.6rem; top: 1.3rem; right: 2%; } }
+
+@media (max-width: 60rem), (max-height: 46rem) {
+  .plain { padding: 0.25rem 0.5rem 0.35rem; background: var(--ink); }
+}
+
+@page { size: A4; margin: 0; }
+@media print {
+  body { background: white; }
+  .scenery, .controls, .hello, nav, .azrael, footer { display: none; }
+  main, .desk { display: block; max-width: none; margin: 0; padding: 0; }
+  .sheet { width: 210mm; height: 296mm; background: white; }
+  .sheet img { height: 100%; transform: none; }
+}

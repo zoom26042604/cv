@@ -42,6 +42,7 @@ export function changeSeasons() {
       page().dataset.season = pick;
       remember("season", pick === page().dataset.today ? null : pick);
       mark();
+      dispatchEvent(new Event("stillness"));
     });
   }
   mark();
@@ -101,9 +102,7 @@ export function letItFall() {
       return Math.min(least, Math.max(0, far - 8) / 40);
     }, 1);
 
-  const paint = (now: number) => {
-    const step = Math.min(0.05, (now - last) / 1000);
-    last = now;
+  const draw = (step: number) => {
     const season = (page().dataset.season ?? "autumn") as Season;
     const { colors, count, fall, sway } = looks[season];
     const total = Math.round(count * Math.min(1, 0.35 + width / 1900));
@@ -123,11 +122,19 @@ export function letItFall() {
       pen.fill();
       pen.restore();
     });
+  };
+  const paint = (now: number) => {
+    draw(Math.min(0.05, (now - last) / 1000));
+    last = now;
     frame = requestAnimationFrame(paint);
   };
   const update = () => {
     cancelAnimationFrame(frame);
-    if (!visible || still()) return;
+    if (!visible) return;
+    if (still()) {
+      draw(0);
+      return;
+    }
     last = performance.now();
     frame = requestAnimationFrame(paint);
   };
@@ -142,6 +149,7 @@ export function letItFall() {
       const box = words.getBoundingClientRect();
       return new DOMRect(box.left - left, box.top - top, box.width, box.height);
     });
+    update();
   }).observe(scene);
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
