@@ -127,11 +127,11 @@
 #entry("Système d'information d'entreprise virtualisé - Nordis Distribution", "Oct. 2026 - Nov. 2026", subtitle: "Projet académique - Ynov Campus Toulouse")
 - SI complet pour une entreprise fictive de 5 services : 6 VLAN filtrés par pfSense, Active Directory, DNS, DHCP, GPO et WSUS sous Windows Server 2025.
 - Serveur de fichiers avec Storage Spaces et quotas, serveur Debian joint au domaine (RAID 1, LVM, journaux centralisés), rédaction du dossier d'exploitation.
-- En parallèle (TP stockage et sauvegarde) : NAS Synology virtualisé, choix du RAID, cible iSCSI, sauvegardes Veeam et Windows Server Backup.
+- En parallèle (TP stockage et sauvegarde, en binôme) : NAS Synology virtualisé, choix du RAID, cible iSCSI, sauvegardes Veeam et Windows Server Backup.
 
 #v(0.25em)
-#entry("Infrastructure réseau sécurisée multi-sites", "Mars 2026 - Juin 2026", subtitle: "Projet académique - Ynov Campus Toulouse")
-Interconnexion des sites par VPN IPsec, segmentation en VLAN, droits AGDLP / NTFS au moindre privilège, schéma réseau et plan d'adressage.
+#entry("Infrastructure réseau sécurisée multi-sites", "Mars 2026 - Juin 2026", subtitle: "Projet académique en binôme - Ynov Campus Toulouse")
+J'ai réalisé toute l'infrastructure : interconnexion des sites par VPN IPsec, segmentation en VLAN, droits AGDLP / NTFS au moindre privilège, schéma réseau et plan d'adressage.
 
 #v(0.25em)
 #entry("Asteria - Plateforme de jeu de rôle en ligne", "Sept. 2025 - Présent", subtitle: "Projet étudiant en équipe (YDAYS) - Ynov Campus Toulouse")
