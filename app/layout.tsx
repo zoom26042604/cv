@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import Scenery from "@/components/Scenery";
+import "./world.css";
 import "./globals.css";
 
 const title = localFont({ src: "./fonts/protest-strike.woff2", variable: "--font-title", weight: "400" });
@@ -25,8 +27,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className={`${title.variable} ${text.variable}`}>
+    <html lang="fr" className={`${title.variable} ${text.variable}`} suppressHydrationWarning>
+      <head>
+        <script src="/saison.js" />
+      </head>
       <body>
+        <Scenery />
         {children}
       </body>
     </html>
