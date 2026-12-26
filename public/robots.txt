@@ -1,4 +1,2 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://cv.nathan-ferre.fr/sitemap.xml

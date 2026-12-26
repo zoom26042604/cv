@@ -1,60 +1,18 @@
-# ================================
-# STAGE 1: Dependencies
-# ================================
-FROM oven/bun:1 AS deps
+FROM node:24-alpine AS build
 WORKDIR /app
-
-# Install dependencies
-COPY package.json bun.lockb* ./
-RUN bun install --frozen-lockfile --production
-
-# ================================
-# STAGE 2: Builder
-# ================================
-FROM oven/bun:1 AS builder
-WORKDIR /app
-
-# Copy dependencies from deps stage
-COPY --from=deps /app/node_modules ./node_modules
-COPY . .
-
-# Install all dependencies including devDependencies
-RUN bun install --frozen-lockfile
-
-# Build Next.js application
 ENV NEXT_TELEMETRY_DISABLED=1
-ENV NODE_ENV=production
-RUN bun run build
+COPY package.json package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY . .
+RUN npm run build && npm run check
 
-# ================================
-# STAGE 3: Runner (Production)
-# ================================
-FROM node:22-alpine AS runner
-WORKDIR /app
-
-# Create non-root user
-RUN addgroup --system --gid 1001 nodejs
-RUN adduser --system --uid 1001 nextjs
-
-# Copy built application
-COPY --from=builder /app/public ./public
-COPY --from=builder /app/.next/standalone ./
-COPY --from=builder /app/.next/static ./.next/static
-
-# Set permissions
-RUN chown -R nextjs:nodejs /app
-
-# Switch to non-root user
-USER nextjs
-
-# Expose port
+FROM alpine:3.25
+RUN apk upgrade --no-cache && apk add --no-cache nginx
+COPY nginx/nginx.conf /etc/nginx/nginx.conf
+COPY nginx/site.conf /etc/nginx/http.d/default.conf
+COPY nginx/headers.conf /etc/nginx/snippets/headers.conf
+COPY --from=build /app/out /usr/share/nginx/html
+USER 101:101
 EXPOSE 3000
-
-# Health check  
-HEALTHCHECK --interval=30s --timeout=10s --retries=3 \
-  CMD wget --no-verbose --tries=1 --spider http://127.0.0.1:3000/ || exit 1
-
-# Start application
-ENV PORT=3000
-ENV HOSTNAME=0.0.0.0
-CMD ["node", "server.js"]
+STOPSIGNAL SIGQUIT
+CMD ["nginx", "-e", "stderr", "-g", "daemon off;"]
