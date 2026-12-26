@@ -16,6 +16,7 @@ export default function CvPage({ path }: { path: string }) {
         <p className="looking">{about}</p>
         <p className="actions">
           <a href={`${file}.pdf`} download className="button">Télécharger en PDF</a>
+          <a href={`${file}.pdf`} target="_blank" rel="noopener noreferrer" className="plain large">Lire en grand</a>
           <a href="https://nathan-ferre.fr" className="plain">Voir mon portfolio</a>
         </p>
       </div>
