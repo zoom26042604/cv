@@ -119,8 +119,8 @@
 
 // ---------- Projets ----------
 #section("Projets")
-#entry("Homelab personnel - Cluster Kubernetes (K3s)", "Janv. 2024 - Présent", subtitle: "Projet personnel")
-- Mes applications tournent sur K3s, sur un VPS Debian. Chaque modification passe par Git, puis Argo CD la déploie (Helm, GitOps).
+#entry("Homelab personnel - Docker, puis Kubernetes (K3s)", "Janv. 2024 - Présent", subtitle: "Projet personnel")
+- Débuts avec Docker et Docker Compose. Depuis 2026, mes applications tournent sur K3s, sur un VPS Debian : chaque modification passe par Git, puis Argo CD la déploie (Helm, GitOps).
 - Monitoring avec Grafana et Prometheus, suivi de disponibilité avec Uptime Kuma, Traefik en reverse proxy et certificats HTTPS.
 
 #v(0.25em)
@@ -135,7 +135,7 @@ Interconnexion des sites par VPN IPsec, segmentation en VLAN, droits AGDLP / NTF
 
 #v(0.25em)
 #entry("Asteria - Plateforme de jeu de rôle en ligne", "Sept. 2025 - Présent", subtitle: "Projet étudiant en équipe (YDAYS) - Ynov Campus Toulouse")
-Je m'occupe de l'infrastructure : architecture cible, comparatif d'hébergeurs VPS, budget et documentation. J'ai aussi développé le site vitrine en Angular, conteneurisé avec Docker et Nginx.
+Je m'occupe de l'infrastructure : architecture cible, comparatif d'hébergeurs VPS, budget et documentation. J'ai aussi développé une bonne partie du site vitrine en Angular, dont presque tout le style, conteneurisé avec Docker et Nginx.
 
 // ---------- Expérience ----------
 #section("Expérience professionnelle")
