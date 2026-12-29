@@ -39,6 +39,13 @@ echo "$RAW" | grep -q '[’“”]' && warn "Guillemets/apostrophes typographiqu
 echo "$RAW" | grep -qP '[\x{FB00}-\x{FB06}]' && ko "Ligatures (fi, fl...) dans le texte" || ok "Pas de ligatures"
 echo "$RAW" | grep -qP '[\x{E000}-\x{F8FF}]' && ko "Glyphes d'icônes (zone privée Unicode)" || ok "Pas de glyphes d'icônes"
 
+echo "$RAW" | grep -qP '[\x{00AD}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2064}\x{FEFF}\x{E0000}-\x{E007F}]' && ko "Caractères invisibles" || ok "Aucun caractère invisible"
+{ pdfinfo "$PDF"; pdfinfo -meta "$PDF"; echo "$RAW"; } | grep -qiE 'claude|anthropic|chatgpt|openai|copilot|gemini' && ko "Nom d'un outil d'IA dans le fichier" || ok "Aucun nom d'outil d'IA"
+
+echo "== Ordre de lecture"
+echo "$RAW" | grep -v '^[[:space:]]*$' | grep -A1 -E '^(Projets|Expérience professionnelle|Formation)$' | grep -qE '^[^ ]+ ?[0-9]{4} - ' && ko "Une date sort avant son titre" || ok "Les dates suivent leur titre"
+pdfinfo -struct "$PDF" 2>/dev/null | grep -qE '^ *H[1-6]?\b' && ok "Titres de section balisés" || warn "Titres de section non balisés"
+
 if [ -n "$OFFRE" ]; then
   echo "== Mots-clés de l'offre absents du CV"
   # Termes techniques : mots avec majuscule, chiffres ou caractères tech, >= 2 caractères
@@ -48,5 +55,5 @@ if [ -n "$OFFRE" ]; then
 fi
 
 echo
-[ "$fail" = 0 ] && echo "Résultat : CV compatible ATS ✔" || echo "Résultat : problèmes à corriger ✘"
+[ "$fail" = 0 ] && echo "Résultat : CV compatible ATS" || echo "Résultat : problèmes à corriger"
 exit $fail
