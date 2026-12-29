@@ -93,8 +93,8 @@ J'ai réalisé toute l'infrastructure : interconnexion des sites par VPN IPsec, 
 #entry("Asteria - Plateforme de jeu de rôle en ligne", "Sept. 2025 - Présent", subtitle: "Projet étudiant en équipe (YDAYS) - Ynov Campus Toulouse")
 Je m'occupe de l'infrastructure : architecture cible, comparatif d'hébergeurs VPS, budget et documentation. J'ai aussi développé une bonne partie du site vitrine en Angular, dont presque tout le style, conteneurisé avec Docker et Nginx.
 
-#section("Expérience professionnelle")
-#entry("Initiateur fédéral de tennis", "Sept. 2023 - Présent", subtitle: "Tennis Club Aussonne - Aussonne (31)")
+#section("Expérience")
+#entry("Initiateur fédéral de tennis (bénévole)", "Sept. 2023 - Présent", subtitle: "Tennis Club Aussonne - Aussonne (31)")
 J'encadre chaque semaine 3 groupes de 4 à 6 joueurs, de tous âges et de tous niveaux. Brevet d'Initiateur Fédéral (FFT).
 
 #section("Formation")

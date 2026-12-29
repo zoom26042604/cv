@@ -43,7 +43,7 @@ echo "$RAW" | grep -qP '[\x{00AD}\x{200B}-\x{200F}\x{202A}-\x{202E}\x{2060}-\x{2
 { pdfinfo "$PDF"; pdfinfo -meta "$PDF"; echo "$RAW"; } | grep -qiE 'claude|anthropic|chatgpt|openai|copilot|gemini' && ko "Nom d'un outil d'IA dans le fichier" || ok "Aucun nom d'outil d'IA"
 
 echo "== Ordre de lecture"
-echo "$RAW" | grep -v '^[[:space:]]*$' | grep -A1 -E '^(Projets|Expérience professionnelle|Formation)$' | grep -qE '^[^ ]+ ?[0-9]{4} - ' && ko "Une date sort avant son titre" || ok "Les dates suivent leur titre"
+echo "$RAW" | grep -v '^[[:space:]]*$' | grep -A1 -E '^(Projets|Expérience|Formation)$' | grep -qE '^[^ ]+ ?[0-9]{4} - ' && ko "Une date sort avant son titre" || ok "Les dates suivent leur titre"
 pdfinfo -struct "$PDF" 2>/dev/null | grep -qE '^ *H[1-6]?\b' && ok "Titres de section balisés" || warn "Titres de section non balisés"
 
 if [ -n "$OFFRE" ]; then
