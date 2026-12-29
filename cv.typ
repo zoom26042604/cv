@@ -64,12 +64,12 @@
 ]
 
 #section("Compétences techniques")
-#skill("Systèmes & virtualisation")[Linux (Debian, Ubuntu, CentOS, Arch), Windows Server 2025, Active Directory, GPO, DNS, DHCP, WSUS, Proxmox, VMware, VirtualBox]
-#skill("Réseaux & sécurité")[VLAN, DMZ, segmentation réseau, pare-feu pfSense, VPN IPsec site-à-site, WireGuard, reverse proxy Traefik et Nginx, HTTPS, TLS, droits AGDLP / NTFS, moindre privilège]
+#skill("Systèmes & virtualisation")[Linux (Debian, Ubuntu, Arch), Windows Server 2025, Active Directory, GPO, DNS, DHCP, WSUS, Proxmox, VMware]
+#skill("Réseaux & sécurité")[VLAN, DMZ, pare-feu pfSense, VPN IPsec site-à-site, reverse proxy Traefik et Nginx, TLS, droits AGDLP / NTFS]
 #skill("Stockage & sauvegarde")[RAID, LVM, iSCSI, NAS Synology, Veeam, Windows Server Backup, règle 3-2-1]
-#skill("DevOps & CI/CD")[Docker, Docker Compose, Kubernetes (K3s), Helm, Argo CD, GitOps, Ansible, Git, GitLab, GitHub]
-#skill("Monitoring & bases de données")[Grafana, Prometheus, Uptime Kuma, PostgreSQL, MySQL, SQL]
-#skill("Programmation & scripting")[Bash, PowerShell, Python, Go (Golang), Java (Spring Boot), JavaScript, TypeScript, PHP]
+#skill("DevOps & CI/CD")[Docker, Docker Compose, Kubernetes (K3s), Helm, Argo CD, GitOps, GitHub Actions, Ansible, Git, GitLab]
+#skill("Supervision & bases de données")[Grafana, Prometheus, Uptime Kuma, PostgreSQL, MySQL, SQL]
+#skill("Programmation & scripting")[Bash, PowerShell, Python, Go (Golang), Java (Spring Boot), TypeScript]
 
 #section("Projets")
 #entry("Homelab personnel - Docker, puis Kubernetes (K3s)", "Janv. 2024 - Présent", subtitle: "Projet personnel")
