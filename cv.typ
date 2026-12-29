@@ -1,10 +1,3 @@
-// CV ATS-friendly — Nathan FERRE
-// Une seule source, deux CV : la cible est passée en paramètre.
-//   mise exec -- typst compile --input cible=stage      cv.typ Nathan_FERRE_CV_Stage.pdf
-//   mise exec -- typst compile --input cible=alternance cv.typ Nathan_FERRE_CV_Alternance.pdf
-// Règles : 1 colonne, fond blanc, pas d'image/icône/tableau visuel,
-// titres de section standards, texte sélectionnable.
-
 #let cible = sys.inputs.at("cible", default: "alternance")
 #let stage = cible == "stage"
 #assert(cible in ("stage", "alternance"), message: "cible doit valoir stage ou alternance")
@@ -27,20 +20,18 @@
 #set text(font: "Familjen Grotesk", size: 10pt, lang: "fr", fill: encre, ligatures: false, hyphenate: false)
 #set par(justify: false, leading: 0.52em, spacing: 0.6em)
 #set list(indent: 0.3em, body-indent: 0.5em, spacing: 0.4em, marker: [-])
-#show link: it => it  // pas de couleur ni de soulignement
+#show link: it => it
 #set smartquote(enabled: false)
 
-// ---------- Helpers ----------
-#let section(title) = {
-  block(above: 1.3em, below: 0.68em, text(font: titre, size: 14pt, fill: brique, title))
-}
+#show heading: it => block(above: 13pt, below: 6.8pt, text(font: titre, size: 14pt, weight: "regular", fill: brique, it.body))
+#let section(title) = heading(level: 1, title)
 
-// Ligne titre + date alignée à droite, puis sous-titre
 #let entry(title, date, subtitle: none) = {
-  grid(
-    columns: (1fr, auto),
-    text(weight: "bold", size: 10.5pt, title), text(fill: petrole, weight: "bold", date),
-  )
+  block(width: 100%, {
+    text(weight: "bold", size: 10.5pt, title)
+    h(1fr)
+    text(size: 10.5pt, weight: "bold", fill: petrole, date)
+  })
   if subtitle != none {
     block(above: 0.3em, below: 0.45em, text(fill: petrole, subtitle))
   }
@@ -48,7 +39,6 @@
 
 #let skill(cat, items) = [*#cat :* #items \ ]
 
-// ---------- En-tête ----------
 #block(height: 3.35cm, width: 100%)[
   #set text(fill: ivoire)
   #set par(leading: 0.62em)
@@ -65,7 +55,6 @@
   #link("https://nathan-ferre.fr")[nathan-ferre.fr] | #link("https://www.linkedin.com/in/nathan-ferre")[linkedin.com/in/nathan-ferre] | #link("https://github.com/zoom26042604")[github.com/zoom26042604]
 ]
 
-// ---------- Profil ----------
 #section("Profil")
 Étudiant en Bachelor 3 Infrastructure & Réseaux à Ynov Campus Toulouse. En cours, je monte et j'administre des SI virtualisés sous Windows Server et Linux (Active Directory, pfSense, VLAN, sauvegarde Veeam). À côté, je fais tourner mon propre cluster Kubernetes (K3s) sur un VPS, déployé en GitOps avec Argo CD.
 #if stage [
@@ -74,7 +63,6 @@
   Je cherche une alternance de 2 ans à partir de septembre 2027 en administration systèmes, cloud ou DevOps.
 ]
 
-// ---------- Compétences ----------
 #section("Compétences techniques")
 #skill("Systèmes & virtualisation")[Linux (Debian, Ubuntu, CentOS, Arch), Windows Server 2025, Active Directory, GPO, DNS, DHCP, WSUS, Proxmox, VMware, VirtualBox]
 #skill("Réseaux & sécurité")[VLAN, DMZ, segmentation réseau, pare-feu pfSense, VPN IPsec site-à-site, WireGuard, reverse proxy Traefik et Nginx, HTTPS, TLS, droits AGDLP / NTFS, moindre privilège]
@@ -83,7 +71,6 @@
 #skill("Monitoring & bases de données")[Grafana, Prometheus, Uptime Kuma, PostgreSQL, MySQL, SQL]
 #skill("Programmation & scripting")[Bash, PowerShell, Python, Go (Golang), Java (Spring Boot), JavaScript, TypeScript, PHP]
 
-// ---------- Projets ----------
 #section("Projets")
 #entry("Homelab personnel - Docker, puis Kubernetes (K3s)", "Janv. 2024 - Présent", subtitle: "Projet personnel")
 - Débuts avec Docker et Docker Compose. Depuis 2026, mes applications tournent sur K3s, sur un VPS Debian : chaque modification passe par Git, puis Argo CD la déploie (Helm, GitOps).
@@ -106,19 +93,16 @@ J'ai réalisé toute l'infrastructure : interconnexion des sites par VPN IPsec, 
 #entry("Asteria - Plateforme de jeu de rôle en ligne", "Sept. 2025 - Présent", subtitle: "Projet étudiant en équipe (YDAYS) - Ynov Campus Toulouse")
 Je m'occupe de l'infrastructure : architecture cible, comparatif d'hébergeurs VPS, budget et documentation. J'ai aussi développé une bonne partie du site vitrine en Angular, dont presque tout le style, conteneurisé avec Docker et Nginx.
 
-// ---------- Expérience ----------
 #section("Expérience professionnelle")
 #entry("Initiateur fédéral de tennis", "Sept. 2023 - Présent", subtitle: "Tennis Club Aussonne - Aussonne (31)")
 J'encadre chaque semaine 3 groupes de 4 à 6 joueurs, de tous âges et de tous niveaux. Brevet d'Initiateur Fédéral (FFT).
 
-// ---------- Formation ----------
 #section("Formation")
 #entry("Bachelor Informatique - Infrastructure & Réseaux", "2024 - 2027", subtitle: "Ynov Campus Toulouse")
 En cours : titre RNCP niveau 6 (Bac+3) Administrateur systèmes, réseaux et bases de données (RNCP41996)
 #v(0.2em)
 #entry("Baccalauréat STI2D", "2021 - 2024", subtitle: "Lycée Saint-Exupéry - Blagnac")
 
-// ---------- Langues & divers ----------
 #section("Langues")
 Français : langue maternelle | Anglais : B2 (professionnel)
 
