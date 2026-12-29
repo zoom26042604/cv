@@ -23,41 +23,7 @@
 #let lampe = rgb("#ffb45a")
 #let titre = "Protest Strike"
 
-#let pic(x, y, large, fonce, clair) = {
-  let base = 4.6cm
-  let haut = base - y
-  place(top + left, polygon(fill: fonce, (x - large, base), (x - large * 0.56, y + haut * 0.52), (x - large * 0.3, y + haut * 0.33), (x, y), (x + large, base)))
-  place(top + left, polygon(fill: clair, (x, y), (x + large * 0.27, y + haut * 0.31), (x + large * 0.6, y + haut * 0.56), (x + large, base), (x + large * 0.22, base), (x + large * 0.05, y + haut * 0.6), (x + large * 0.12, y + haut * 0.34)))
-  place(top + left, polygon(fill: ivoire, (x, y), (x + large * 0.24, y + haut * 0.28), (x + large * 0.13, y + haut * 0.24), (x + large * 0.08, y + haut * 0.36), (x, y + haut * 0.22), (x - large * 0.1, y + haut * 0.33), (x - large * 0.14, y + haut * 0.22), (x - large * 0.23, y + haut * 0.25)))
-}
-
-#let sapin(x, h) = {
-  let base = 4.6cm
-  for (haut, bas, large) in ((1.0, 0.55, 0.15), (0.78, 0.3, 0.21), (0.52, 0.0, 0.27)) {
-    place(top + left, polygon(fill: rgb("#082a30"), (x, base - h * haut), (x - h * large, base - h * bas), (x + h * large, base - h * bas)))
-  }
-}
-
-#let decor = {
-  place(top + left, rect(width: 21cm, height: 4.7cm, fill: petrole))
-  for (r, c) in ((2.5cm, "#185056"), (1.8cm, "#1d595f")) {
-    place(top + left, dx: 19.1cm - r, dy: 1.6cm - r, circle(radius: r, fill: rgb(c)))
-  }
-  place(top + left, dx: 18.1cm, dy: 0.6cm, circle(radius: 1cm, fill: rgb("#ff9d4a")))
-  place(top + left, dx: 18.3cm, dy: 0.8cm, circle(radius: 0.8cm, fill: rgb("#ffc266")))
-  pic(17.1cm, 3.1cm, 1.6cm, rgb("#0f3d43"), rgb("#1f6166"))
-  pic(19.6cm, 2.2cm, 2.3cm, rgb("#0c343a"), rgb("#1c5a5c"))
-  for (x, h) in ((15.3, 0.6), (15.75, 0.8), (16.2, 0.62), (16.75, 0.85), (17.2, 0.65), (17.75, 0.9), (18.25, 0.68), (18.8, 0.85), (19.3, 0.65), (19.8, 0.95), (20.35, 0.72), (20.8, 0.9)) {
-    sapin(x * 1cm, h * 1cm)
-  }
-  place(top + left, polygon(
-    fill: white,
-    (-0.1cm, 4.52cm), (2.1cm, 4.34cm), (4.6cm, 4.5cm), (7.2cm, 4.33cm), (9.4cm, 4.55cm), (12.3cm, 4.36cm),
-    (14.6cm, 4.52cm), (17.1cm, 4.3cm), (19.2cm, 4.5cm), (21.1cm, 4.35cm), (21.1cm, 5cm), (-0.1cm, 5cm),
-  ))
-}
-
-#set page(paper: "a4", margin: (x: 1.5cm, top: 0.95cm, bottom: 0.8cm), background: place(top + left, box(width: 21cm, height: 5cm, clip: true, decor)))
+#set page(paper: "a4", margin: (x: 1.5cm, top: 0.95cm, bottom: 0.8cm), background: place(top + left, rect(width: 100%, height: 4.4cm, fill: petrole)))
 #set text(font: "Familjen Grotesk", size: 10pt, lang: "fr", fill: encre, ligatures: false, hyphenate: false)
 #set par(justify: false, leading: 0.52em, spacing: 0.6em)
 #set list(indent: 0.3em, body-indent: 0.5em, spacing: 0.4em, marker: [-])
